@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Expense Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-wallet"></i> Expense Manager</h1>
+        
+        <!-- Dashboard -->
+        <div class="dashboard">
+            <div class="card balance">
+                <h3>Total Balance</h3>
+                <h2 id="balance">₹0.00</h2>
+            </div>
+            <div class="card income">
+                <h3>Total Income</h3>
+                <h2 id="income" class="money plus">+₹0.00</h2>
+            </div>
+            <div class="card expense">
+                <h3>Total Expense</h3>
+                <h2 id="expense" class="money minus">-₹0.00</h2>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Left Column: Chart and Add Transaction -->
+            <div class="left-col">
+                <!-- Chart -->
+                <div class="chart-container card">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+
+                <!-- Add Transaction -->
+                <div class="add-transaction card">
+                    <h3>Add New Transaction</h3>
+                    <form id="form">
+                        <div class="form-control">
+                            <label for="type">Type</label>
+                            <select id="type" required>
+                                <option value="expense">Expense</option>
+                                <option value="income">Income</option>
+                            </select>
+                        </div>
+                        <div class="form-control">
+                            <label for="amount">Amount (₹)</label>
+                            <input type="number" id="amount" placeholder="Enter amount..." required min="0" step="0.01">
+                        </div>
+                        <div class="form-control">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="Food">Food</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-control">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-control">
+                            <label for="text">Description</label>
+                            <input type="text" id="text" placeholder="Enter description..." required>
+                        </div>
+                        <button class="btn">Add Transaction</button>
+                    </form>
+                </div>
+
+                <!-- Data Management -->
+                <div class="data-management card">
+                    <h3><i class="fas fa-database"></i> Data Management</h3>
+                    <div class="form-control">
+                        <label for="exportMonth">Export by Month</label>
+                        <select id="exportMonth">
+                            <option value="All">All Months</option>
+                            <!-- Months populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="btn-group">
+                        <button id="exportBtn" class="btn btn-outline"><i class="fas fa-download"></i> Export JSON</button>
+                        <label for="importInput" class="btn btn-outline import-label">
+                            <i class="fas fa-upload"></i> Import JSON
+                        </label>
+                        <input type="file" id="importInput" accept=".json" style="display: none;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: History -->
+            <div class="right-col">
+                <div class="history card">
+                    <div class="history-header">
+                        <h3>Transaction History</h3>
+                        <div class="filter-container">
+                            <select id="filterCategory">
+                                <option value="All">All Categories</option>
+                                <option value="Food">Food</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <ul id="list" class="list">
+                        <!-- Transactions dynamically injected here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Section -->
+        <div class="reports-section">
+            <h2 class="section-title"><i class="fas fa-chart-pie"></i> Reports</h2>
+            <div class="reports-container">
+                <div class="chart-card card">
+                    <canvas id="categoryPieChart"></canvas>
+                </div>
+                <div class="chart-card card">
+                    <canvas id="monthlyBarChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Finance Advisor Section -->
+        <div class="ai-advisor-section">
+            <h2 class="section-title"><i class="fas fa-robot"></i> AI Finance Advisor</h2>
+            <div class="ai-container">
+                <!-- Financial Health Score -->
+                <div class="ai-card card">
+                    <h3><i class="fas fa-heartbeat"></i> Financial Health Score</h3>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span id="healthScore">--</span>
+                            <small>/100</small>
+                        </div>
+                        <p id="scoreMessage">Add transactions to calculate your score</p>
+                    </div>
+                </div>
+
+                <!-- AI Suggestions -->
+                <div class="ai-card card">
+                    <h3><i class="fas fa-lightbulb"></i> AI Suggestions</h3>
+                    <ul id="aiSuggestions" class="suggestion-list">
+                        <li class="empty-msg">Add transactions to get personalized suggestions</li>
+                    </ul>
+                </div>
+
+                <!-- Prediction -->
+                <div class="ai-card card">
+                    <h3><i class="fas fa-crystal-ball"></i> Expense Prediction</h3>
+                    <div class="prediction-display">
+                        <p>Next Month Estimated:</p>
+                        <h2 id="predictedExpense">₹--</h2>
+                        <small id="predictionNote">Based on your spending patterns</small>
+                    </div>
+                </div>
+
+                <!-- Smart Tips -->
+                <div class="ai-card card">
+                    <h3><i class="fas fa-star"></i> Smart Tips</h3>
+                    <div class="tip-display">
+                        <p id="randomTip">Add transactions to get smart tips</p>
+                        <button id="newTipBtn" class="btn btn-small"><i class="fas fa-sync-alt"></i> New Tip</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
